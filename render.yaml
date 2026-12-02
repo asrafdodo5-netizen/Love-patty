@@ -1,0 +1,25 @@
+# 1-Click Render Free Tier Blueprint for LOVE PASTE
+services:
+  - type: web
+    name: love-paste
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_NAME
+        value: "LOVE PASTE"
+      - key: APP_ENV
+        value: "production"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: PORT
+        value: "8000"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_BOOTSTRAP_USERNAME
+        value: "admin"
+      - key: ADMIN_BOOTSTRAP_EMAIL
+        value: "admin@lovepaste.local"
+      - key: ADMIN_BOOTSTRAP_PASSWORD
+        generateValue: true
